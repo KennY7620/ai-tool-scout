@@ -1,0 +1,21 @@
+---
+const { title = 'AI Tool Scout', description = 'Practical guides and honest reviews of AI image and video tools.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f7f8fc" />
+  <title>{title} | AI Tool Scout</title>
+  <style is:global>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+    :root{font-family:'DM Sans',sans-serif;color:#172033;background:#f7f8fc}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90vw);margin:auto}.top{background:#fff;border-bottom:1px solid #e8ebf2;position:sticky;top:0}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:800 19px Manrope}.brand b{background:#6658e8;color:white;border-radius:9px;padding:5px 8px;margin-right:8px}.navlinks{display:flex;gap:24px;color:#586174;font-size:14px}.hero{padding:90px 0 76px;background:radial-gradient(ellipse at 80% 10%,#e7e4ff,transparent 35%),linear-gradient(180deg,#fff,#f7f8fc)}.eyebrow{color:#6658e8;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font:800 clamp(40px,6vw,66px)/1.08 Manrope;letter-spacing:-2px;max-width:780px;margin:18px 0}.hero p{font-size:18px;line-height:1.7;color:#667085;max-width:650px}.btn{display:inline-block;background:#6658e8;color:white;padding:14px 20px;border-radius:11px;font-weight:700;margin-top:16px}.section{padding:62px 0}.section h2{font:700 29px Manrope}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid #e8ebf2;border-radius:16px;padding:24px}.card h3{font:700 19px Manrope}.card p,.muted{color:#6e7789;line-height:1.65}.tag{color:#6658e8;font-size:12px;font-weight:700}.notice{border-left:3px solid #6658e8;background:#f0efff;padding:18px;border-radius:0 12px 12px 0;line-height:1.6}.footer{background:#111a2d;color:#dbe1ef;padding:42px 0;margin-top:40px}.footer a{color:#dbe1ef;margin-right:18px}.footer p{color:#aab4c8}@media(max-width:720px){.nav{height:auto;padding:16px 0;align-items:flex-start;flex-direction:column}.navlinks{gap:14px;flex-wrap:wrap}.hero{padding:62px 0}.cards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="/"><b>✦</b>AI Tool Scout</a><nav class="navlinks"><a href="#video">AI Video</a><a href="#image">AI Image</a><a href="#guides">Guides</a><a href="#about">About</a></nav></div></header>
+<main><slot /></main>
+<footer class="footer"><div class="wrap"><strong>AI Tool Scout</strong><p>Clear, practical guidance for choosing AI creative tools.</p><a href="#about">About</a><a href="mailto:hello@example.com">Contact</a><a href="/privacy/">Privacy</a><a href="/disclosure/">Affiliate disclosure</a><p>© {new Date().getFullYear()} AI Tool Scout. Independent project.</p></div></footer>
+</body></html>
