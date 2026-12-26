@@ -4,6 +4,17 @@ import { articles } from '../../data/articles.js';
 const items=articles.filter(a=>a.category==='Comparison' && a.contentHtml);
 ---
 <Layout title="AI Tool Comparisons" description="Compare AI video and image tools using consistent criteria and source-checked information." active="comparisons">
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Compare your options</span><h1>AI Tool Comparisons</h1><p>Side-by-side comparisons use consistent criteria wherever possible: output quality, controls, credit costs, export limits, commercial terms and privacy.</p></div></section>
-<section class="section"><div class="wrap"><div class="grid-2">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.area}</span><span>Published comparison</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">Read comparison →</span></div></a>)}</div></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Compare your options</span><h1>AI Tool Comparisons</h1><p>Choosing between creative AI tools is easier when the same task and criteria are used for each product. We focus on practical trade-offs rather than promotional feature counts.</p></div></section>
+<section class="section"><div class="wrap">
+{items.length ? <div class="grid-2">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.area}</span><span>Published comparison</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">Read comparison →</span></div></a>)}</div> : <div class="article-content">
+<h2>How to compare AI tools fairly</h2>
+<p>A fair comparison starts with the same task, input and output target. A product designed for quick social clips should not be judged by the same criteria as a full editing suite or a multi-scene film workspace.</p>
+<h3>Workflow and input support</h3><p>Compare text, image and video inputs; reference controls; editing tools; scene planning; and the number of steps needed to reach a usable result.</p>
+<h3>Output quality and control</h3><p>Look at prompt adherence, motion, visual consistency, detail, maximum duration, resolution, aspect ratios and export formats. Separate model capability from interface convenience.</p>
+<h3>Real cost per usable result</h3><p>Compare monthly price, included credits, the cost of each model and setting, failed-generation rules, queue limits, watermarks and credit expiry. Estimate the cost of an acceptable final asset—not just one generation.</p>
+<h3>Rights, privacy and reliability</h3><p>Read commercial-use terms, uploaded-file retention rules, cancellation conditions and refund policies. Check service status and whether key features are restricted by plan or region.</p>
+<h3>Evidence and ratings</h3><p>We distinguish provider documentation from hands-on observations and independent user reviews. Ratings are reported with their source, review count and check date; we do not invent missing scores or combine unlike rating systems into a misleading average.</p>
+<p>Explore <a href="/ai-video/">AI video tools</a>, <a href="/ai-image/">AI image tools</a> and <a href="/reviews/">published reviews</a>.</p>
+</div>}
+</div></section>
 </Layout>
