@@ -1,6 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { articles } from '../../data/articles.js';
+const items=articles.filter(a=>a.area==='AI Video');
 ---
-<Layout title="AI Video Tools" description="Guides to AI video generators, image-to-video and AI video editing.">
-<section class="section"><div class="wrap"><span class="eyebrow">Explore video creation</span><h1>AI Video Tools</h1><p class="muted">Explore text-to-video, image-to-video, animation and editing workflows. Our comparisons will focus on output quality, ease of use, pricing and commercial-use terms.</p><div class="notice">This section is being built. Product recommendations will be added after hands-on testing.</div></div></section>
+<Layout title="AI Video Tools" description="Explore AI video generators, image-to-video tools, reviews and practical guides." active="video">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Explore video creation</span><h1>AI Video Tools</h1><p>Find the right workflow for text-to-video, image animation and AI-powered editing. Explore reviews, comparisons and practical tutorials.</p><div class="filter-row"><span class="filter">Text to video</span><span class="filter">Image to video</span><span class="filter">AI editing</span><span class="filter">Social content</span></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Video library</span><h2>Explore AI video articles</h2><p class="section-intro">These preview articles demonstrate how reviews, comparisons and guides will appear.</p></div></div><div class="grid-3">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.category}</span><span>{a.read}</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">Read preview →</span></div></a>)}</div></div></section>
 </Layout>
