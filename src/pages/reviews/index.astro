@@ -1,9 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { articles } from '../../data/articles.js';
-const items=articles.filter(a=>a.category==='Review');
+const items=articles.filter(a=>a.category==='Review' && a.contentHtml);
 ---
-<Layout title="AI Tool Reviews" description="Review previews for AI image and video tools." active="reviews">
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Look closer before you choose</span><h1>AI Tool Reviews</h1><p>Structured reviews designed to explain real workflows, useful features, limitations, pricing and the questions worth asking before subscribing.</p></div></section>
+<Layout title="AI Tool Reviews" description="Published AI image and video reviews with researched features, pricing and clearly identified testing." active="reviews">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Look closer before you choose</span><h1>AI Tool Reviews</h1><p>Research-based reviews of AI image and video tools. We separate provider claims, independent user feedback and our own hands-on findings.</p></div></section>
 <section class="section"><div class="wrap"><div class="grid-2">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.slug==='athana-ai-review'?<img class="tool-logo" src="https://athana.ai/brand/athana-no-bg.png" alt="Athana AI logo" loading="lazy" />:a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.area}</span><span>{a.slug==='athana-ai-review'?'Full review':'Review preview'}</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">{a.slug==='athana-ai-review'?'Read full review →':'View layout →'}</span></div></a>)}</div></div></section>
 </Layout>
