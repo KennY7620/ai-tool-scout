@@ -1,9 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { articles } from '../../data/articles.js';
-const items=articles.filter(a=>a.category==='Comparison');
+const items=articles.filter(a=>a.category==='Comparison' && a.contentHtml);
 ---
-<Layout title="AI Tool Comparisons" description="Compare AI video and image tools by workflow, features and practical considerations." active="comparisons">
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Compare your options</span><h1>AI Tool Comparisons</h1><p>Side-by-side guides to help you understand the trade-offs between creative AI tools, from output and controls to pricing and workflow.</p></div></section>
-<section class="section"><div class="wrap"><div class="grid-2">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.area}</span><span>Comparison preview</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">View comparison layout →</span></div></a>)}</div></div></section>
+<Layout title="AI Tool Comparisons" description="Compare AI video and image tools using consistent criteria and source-checked information." active="comparisons">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Compare your options</span><h1>AI Tool Comparisons</h1><p>Side-by-side comparisons use consistent criteria wherever possible: output quality, controls, credit costs, export limits, commercial terms and privacy.</p></div></section>
+<section class="section"><div class="wrap"><div class="grid-2">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.area}</span><span>Published comparison</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">Read comparison →</span></div></a>)}</div></div></section>
 </Layout>
