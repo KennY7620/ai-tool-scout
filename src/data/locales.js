@@ -10,6 +10,7 @@ pl:{name:'Polski',nav:{video:'Wideo AI',image:'Obrazy AI',reviews:'Recenzje',com
 };
 
 const translatedTitles = {
+'athana-ai-review':{de:'Athana AI im Test: Funktionen, Preise und Alternativen',fr:'Avis Athana AI : fonctionnalités, tarifs et alternatives',es:'Reseña de Athana AI: funciones, precios y alternativas',it:'Recensione Athana AI: funzionalità, prezzi e alternative',pl:'Athana AI – recenzja: funkcje, ceny i alternatywy'},
 'pixverse-review':{de:'PixVerse im Test: Funktionen, Preise und Ergebnisse',fr:'Avis PixVerse : fonctionnalités, tarifs et résultats',es:'Reseña de PixVerse: funciones, precios y resultados',it:'Recensione PixVerse: funzioni, prezzi e risultati',pl:'PixVerse – recenzja: funkcje, ceny i wyniki'},
 'openart-review':{de:'OpenArt im Test: Ein kreativer KI-Bildarbeitsplatz',fr:'Avis OpenArt : un espace de création d’images IA',es:'Reseña de OpenArt: un espacio de creación con IA',it:'Recensione OpenArt: uno spazio creativo per immagini IA',pl:'OpenArt – recenzja: przestrzeń do tworzenia obrazów AI'},
 'pixverse-vs-kling':{de:'PixVerse vs. Kling AI: Welches Video-Tool passt?',fr:'PixVerse ou Kling AI : quel outil vidéo choisir ?',es:'PixVerse vs. Kling AI: ¿qué herramienta elegir?',it:'PixVerse vs Kling AI: quale strumento video scegliere?',pl:'PixVerse czy Kling AI – które narzędzie wybrać?'},
