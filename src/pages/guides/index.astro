@@ -1,6 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { articles } from '../../data/articles.js';
+const items=articles.filter(a=>a.category==='Guide');
 ---
-<Layout title="Guides" description="Practical tutorials for AI image and video workflows.">
-<section class="section"><div class="wrap"><span class="eyebrow">Learn the workflow</span><h1>Practical Guides</h1><div class="cards"><article class="card"><span class="tag">BEGINNER</span><h3>Choosing an AI video generator</h3><p>Compare quality, control, pricing and usage rights before subscribing.</p></article><article class="card"><span class="tag">WORKFLOW</span><h3>Turning product photos into video</h3><p>Plan a simple image-to-video workflow and inspect the output carefully.</p></article></div></div></section>
+<Layout title="AI Creative Guides" description="Practical tutorials for AI image and video creation workflows." active="guides">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Learn by doing</span><h1>Practical AI Guides</h1><p>Step-by-step tutorials for creating images and videos with AI. Built around clear workflows, useful examples and common mistakes to avoid.</p></div></section>
+<section class="section"><div class="wrap"><div class="grid-2">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.area}</span><span>Guide preview</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">View guide layout →</span></div></a>)}</div></div></section>
 </Layout>
