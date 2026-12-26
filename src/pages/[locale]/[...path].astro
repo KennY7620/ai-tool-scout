@@ -14,7 +14,7 @@ const categoryMap = {'ai-video':a=>a.area==='AI Video','ai-image':a=>a.area==='A
 const items = categoryMap[pageKey] ? articles.filter(categoryMap[pageKey]).map(a=>localizedArticle(a,locale)) : [];
 const sectionName = pageKey==='reviews'?t.nav.reviews:pageKey==='comparisons'?t.nav.comparisons:pageKey==='guides'?t.nav.guides:pageKey==='ai-video'?t.nav.video:pageKey==='ai-image'?t.nav.image:'';
 const title = article ? article.title : (page?.[0] || 'AI Tool Scout');
-const description = article ? t.demo : (page?.[1] || t.home.intro);
+const description = article ? article.excerpt : (page?.[1] || t.home.intro);
 const active = pageKey==='ai-video'?'video':pageKey==='ai-image'?'image':pageKey==='reviews'?'reviews':pageKey==='comparisons'?'comparisons':pageKey==='guides'?'guides':'';
 const backPath = sourceArticle?.category==='Review'?'reviews':sourceArticle?.category==='Comparison'?'comparisons':'guides';
 const backLabel = backPath==='reviews'?t.nav.reviews:backPath==='comparisons'?t.nav.comparisons:t.nav.guides;
