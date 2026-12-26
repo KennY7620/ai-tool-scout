@@ -4,6 +4,16 @@ import { articles } from '../../data/articles.js';
 const items=articles.filter(a=>a.category==='Guide' && a.contentHtml);
 ---
 <Layout title="AI Creative Guides" description="Practical AI image and video tutorials, workflows and prompt techniques." active="guides">
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Learn by doing</span><h1>Practical AI Guides</h1><p>Guides focus on repeatable workflows: preparing inputs, writing prompts, choosing settings, iterating efficiently and checking the final export.</p></div></section>
-<section class="section"><div class="wrap"><div class="grid-2">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.area}</span><span>Published guide</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">Read guide →</span></div></a>)}</div></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Learn by doing</span><h1>Practical AI Guides</h1><p>Clear workflows for creating images and videos with AI: prepare the input, choose the right generation mode, write a useful prompt, refine the output and check the final file.</p></div></section>
+<section class="section"><div class="wrap">
+{items.length ? <div class="grid-2">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.area}</span><span>Published guide</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">Read guide →</span></div></a>)}</div> : <div class="article-content">
+<h2>A reliable process for creative AI</h2>
+<h3>1. Define the deliverable</h3><p>Write down the format, aspect ratio, duration or dimensions, intended platform and any details that must remain accurate. A social clip, a product image and a multi-scene short film need different workflows.</p>
+<h3>2. Choose the right input mode</h3><p>Use text-to-image or text-to-video when starting from an idea. Use image-to-image or image-to-video when the subject or composition already exists. Choose editing or enhancement tools when only part of an asset needs to change.</p>
+<h3>3. Make the first prompt specific</h3><p>Describe the main subject, action, environment, composition and visual style. For video, explain camera movement and what should stay still. Avoid adding conflicting instructions to the first attempt.</p>
+<h3>4. Iterate with a purpose</h3><p>Change one variable at a time—such as framing, lighting or motion—and record the settings. This makes it easier to understand why a result improved and helps control credit use.</p>
+<h3>5. Check the asset before publishing</h3><p>Inspect faces, hands, product details, text, motion, transitions, resolution and export format. Review the provider's commercial-use terms and the rules of the platform where the asset will appear.</p>
+<h2>Explore by workflow</h2><p><a href="/ai-video/">AI video workflows</a> · <a href="/ai-image/">AI image workflows</a> · <a href="/reviews/">Product reviews</a></p>
+</div>}
+</div></section>
 </Layout>
