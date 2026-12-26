@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { copy, articles, localizedArticle } from '../../data/locales.js';
+export function getStaticPaths(){ return ['de','fr','es','it','pl'].map(locale=>({params:{locale}})); }
 const { locale } = Astro.params;
 const t = copy[locale];
 const featured = articles.slice(0,6).map(a=>localizedArticle(a,locale));
