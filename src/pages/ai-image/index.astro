@@ -1,6 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { articles } from '../../data/articles.js';
+const items=articles.filter(a=>a.area==='AI Image');
 ---
-<Layout title="AI Image Tools" description="Guides to AI image generators and editing tools.">
-<section class="section"><div class="wrap"><span class="eyebrow">Explore image creation</span><h1>AI Image Tools</h1><p class="muted">Guides to image generation, product visuals, editing, upscaling and practical creative workflows.</p><div class="notice">This section is being built. Tool reviews will be based on repeatable tests and clearly dated pricing checks.</div></div></section>
+<Layout title="AI Image Tools" description="Explore AI image generators, image editors, reviews and practical guides." active="image">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Explore image creation</span><h1>AI Image Tools</h1><p>Discover image generation, AI photo editing, product visuals and enhancement workflows. Learn the differences and choose tools with confidence.</p><div class="filter-row"><span class="filter">Image generation</span><span class="filter">Photo editing</span><span class="filter">Upscaling</span><span class="filter">Product visuals</span></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Image library</span><h2>Explore AI image articles</h2><p class="section-intro">These preview articles demonstrate the planned review, comparison and tutorial layouts.</p></div></div><div class="grid-3">{items.map(a=><a class="article-card" href={`/articles/${a.slug}/`}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.category}</span><span>{a.read}</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">Read preview →</span></div></a>)}</div></div></section>
 </Layout>
