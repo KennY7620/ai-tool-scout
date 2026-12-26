@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { copy, articles, localizedArticle } from '../../data/locales.js';
+export function getStaticPaths(){ const languages=['de','fr','es','it','pl']; const pages=['ai-video','ai-image','reviews','comparisons','guides','about','contact','privacy','disclosure']; const slugs=['pixverse-review','openart-review','pixverse-vs-kling','openart-vs-leonardo','create-ai-video-from-text','create-ai-images','best-ai-video-generators','best-ai-image-generators']; return languages.flatMap(locale=>[...pages,...slugs.map(slug=>'articles/'+slug)].map(path=>({params:{locale,path}}))); }
 const { locale, path } = Astro.params;
 const t = copy[locale];
 const segments = path.split('/');
