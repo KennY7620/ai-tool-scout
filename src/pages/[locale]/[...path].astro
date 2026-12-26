@@ -2,30 +2,26 @@
 import Layout from '../../layouts/Layout.astro';
 import { copy, articles, localizedArticle } from '../../data/locales.js';
 export function getStaticPaths(){ const languages=['de','fr','es','it','pl']; const pages=['ai-video','ai-image','reviews','comparisons','guides','about','contact','privacy','disclosure']; const slugs=['pixverse-review','openart-review','pixverse-vs-kling','openart-vs-leonardo','create-ai-video-from-text','create-ai-images','best-ai-video-generators','best-ai-image-generators']; return languages.flatMap(locale=>[...pages,...slugs.map(slug=>'articles/'+slug)].map(path=>({params:{locale,path}}))); }
-const { locale, path } = Astro.params;
+const { locale, path: routePath } = Astro.params;
 const t = copy[locale];
-const segments = path.split('/');
+const segments = routePath.split('/');
 const isArticle = segments[0] === 'articles' && segments[1];
-const article = isArticle ? articles.find(a=>a.slug===segments[1]) : null;
+const sourceArticle = isArticle ? articles.find(a=>a.slug===segments[1]) : null;
+const article = sourceArticle ? localizedArticle(sourceArticle,locale) : null;
 const pageKey = isArticle ? 'articles' : segments[0];
 const page = t.pages[pageKey];
 const categoryMap = {'ai-video':a=>a.area==='AI Video','ai-image':a=>a.area==='AI Image','reviews':a=>a.category==='Review','comparisons':a=>a.category==='Comparison','guides':a=>a.category==='Guide'};
 const items = categoryMap[pageKey] ? articles.filter(categoryMap[pageKey]).map(a=>localizedArticle(a,locale)) : [];
 const sectionName = pageKey==='reviews'?t.nav.reviews:pageKey==='comparisons'?t.nav.comparisons:pageKey==='guides'?t.nav.guides:pageKey==='ai-video'?t.nav.video:pageKey==='ai-image'?t.nav.image:'';
-const title = article ? localizedArticle(article,locale).title : (page?.[0] || 'AI Tool Scout');
+const title = article ? article.title : (page?.[0] || 'AI Tool Scout');
 const description = article ? t.demo : (page?.[1] || t.home.intro);
 const active = pageKey==='ai-video'?'video':pageKey==='ai-image'?'image':pageKey==='reviews'?'reviews':pageKey==='comparisons'?'comparisons':pageKey==='guides'?'guides':'';
 const backPath = article?.category==='Review'?'reviews':article?.category==='Comparison'?'comparisons':'guides';
+const backLabel = backPath==='reviews'?t.nav.reviews:backPath==='comparisons'?t.nav.comparisons:t.nav.guides;
 ---
 <Layout locale={locale} navLabels={t.nav} title={title} description={description} active={active}>
-{#if article}
-<section class="page-hero"><div class="wrap"><a class="text-link" href={'/'+locale+'/'+backPath+'/'}>← {t.back} {backPath==='reviews'?t.nav.reviews:backPath==='comparisons'?t.nav.comparisons:t.nav.guides}</a><div class="meta" style="margin-top:22px"><span class="pill">{article.category}</span><span>{article.area}</span><span>{article.read}</span></div><h1>{title}</h1><p>{t.demo}</p></div></section>
-<section class="section"><div class="wrap article-layout"><article class="article-content"><div class="placeholder-note">{t.demo}</div>{t.sections.map((s,i)=><><h2>{s}</h2><p>{t.body}</p>{i===1&&<ul><li>{t.body}</li><li>{t.faqText}</li></ul>}</>)}<h3>{t.faq}</h3><p>{t.faqText}</p><div class="placeholder-note">{t.demo}</div></article><aside class="article-aside"><strong>{t.sections[0]}</strong><p>{t.sections.join(' · ')}</p><strong>{t.home.about}</strong><p>{t.body}</p><a class="text-link" href={'/'+locale+'/about/'}>{t.home.about} →</a></aside></div></section>
-{:else if categoryMap[pageKey]}
-<section class="page-hero"><div class="wrap"><span class="eyebrow">{sectionName}</span><h1>{page[0]}</h1><p>{page[1]}</p></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">{t.home.latest}</span><h2>{page[0]}</h2><p class="section-intro">{t.latestText}</p></div></div><div class="grid-3">{items.map(a=><a class="article-card" href={'/'+locale+'/articles/'+a.slug+'/'}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.category}</span><span>{a.read}</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">{t.read} →</span></div></a>)}</div></div></section>
-{:else}
-<section class="page-hero"><div class="wrap"><span class="eyebrow">AI Tool Scout</span><h1>{page?.[0] || 'AI Tool Scout'}</h1><p>{page?.[1] || t.home.intro}</p></div></section>
-<section class="section"><div class="wrap article-content"><div class="placeholder-note">{t.demo}</div><h2>{page?.[0]}</h2><p>{page?.[1]}</p><p>{t.body}</p>{#if pageKey==='privacy'}<h2>{t.sections[1]}</h2><p>{t.body}</p><h2>{t.sections[3]}</h2><p>{t.faqText}</p>{:else if pageKey==='disclosure'}<p>{t.body}</p>{:else if pageKey==='contact'}<p>hello@example.com</p>{/if}</div></section>
-{/if}
+{article ? <><section class="page-hero"><div class="wrap"><a class="text-link" href={'/'+locale+'/'+backPath+'/'}>← {t.back} {backLabel}</a><div class="meta" style="margin-top:22px"><span class="pill">{article.category}</span><span>{article.area}</span><span>{article.read}</span></div><h1>{article.title}</h1><p>{t.demo}</p></div></section><section class="section"><div class="wrap article-layout"><article class="article-content"><div class="placeholder-note">{t.demo}</div>{t.sections.map((s,i)=><><h2>{s}</h2><p>{t.body}</p>{i===1 && <ul><li>{t.body}</li><li>{t.faqText}</li></ul>}</>)}<h3>{t.faq}</h3><p>{t.faqText}</p><div class="placeholder-note">{t.demo}</div></article><aside class="article-aside"><strong>{t.sections[0]}</strong><p>{t.sections.join(' · ')}</p><strong>{t.home.about}</strong><p>{t.body}</p><a class="text-link" href={'/'+locale+'/about/'}>{t.home.about} →</a></aside></div></section></> :
+categoryMap[pageKey] ? <><section class="page-hero"><div class="wrap"><span class="eyebrow">{sectionName}</span><h1>{page[0]}</h1><p>{page[1]}</p></div></section><section class="section"><div class="wrap"><div class="section-head"><div><span class="eyebrow">{t.home.latest}</span><h2>{page[0]}</h2><p class="section-intro">{t.latestText}</p></div></div><div class="grid-3">{items.map(a=><a class="article-card" href={'/'+locale+'/articles/'+a.slug+'/'}><div class:list={['article-art',a.tone]}>{a.icon}</div><div class="article-body"><div class="meta"><span class="pill">{a.category}</span><span>{a.read}</span></div><h3>{a.title}</h3><p>{a.excerpt}</p><span class="read">{t.read} →</span></div></a>)}</div></div></section></> :
+<section class="page-hero"><div class="wrap"><span class="eyebrow">AI Tool Scout</span><h1>{page?.[0] || 'AI Tool Scout'}</h1><p>{page?.[1] || t.home.intro}</p></div></section>}
+{!article && !categoryMap[pageKey] && <section class="section"><div class="wrap article-content"><div class="placeholder-note">{t.demo}</div><h2>{page?.[0]}</h2><p>{page?.[1]}</p><p>{t.body}</p>{pageKey==='privacy' && <><h2>{t.sections[1]}</h2><p>{t.body}</p><h2>{t.sections[3]}</h2><p>{t.faqText}</p></>}{pageKey==='disclosure' && <p>{t.body}</p>}{pageKey==='contact' && <p>hello@example.com</p>}</div></section>}
 </Layout>
